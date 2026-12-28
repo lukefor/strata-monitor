@@ -7,7 +7,7 @@ const TOKEN = process.env.OPENCHAMBER_SERVICE_TOKEN;
 const CALLBACK = process.env.OPENCHAMBER_HOST_CALLBACK_URL;
 const PORT = Number(process.env.OPENCHAMBER_SERVICE_PORT);
 
-const DEFAULT_URL = 'http://dark.lan:8080';
+const DEFAULT_URL = 'http://127.0.0.1:8080';
 const FETCH_TIMEOUT_MS = 3500;
 // The sidebar asks for a fresh reading every 2 seconds. Do not let the old
 // 3-second cache make the effective refresh every 4 seconds.

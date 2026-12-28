@@ -14,7 +14,7 @@ Live Strata server stats in [OpenChamber](https://github.com/openchamber/opencha
 ## Setup
 
 1. In OpenChamber, open **Settings → Extensions** and add this folder.
-2. Set **Server URL** to your Strata server, such as `http://dark.lan:8080`, and add a full inference API key.
+2. Set **Server URL** to your Strata server, such as `http://127.0.0.1:8080`, and add a full inference API key.
 3. Approve the local service, then open **Strata** in the Work Status sidebar.
 
 The service prefers Strata’s full `/metrics` response and falls back to `/v1/telemetry` for read-only telemetry keys.
