@@ -8,7 +8,7 @@ Live Strata server stats in [OpenChamber](https://github.com/openchamber/opencha
 
 - GPU Core, VRAM, GPU Power, NVMe, PCIe and RAM rows.
 - Sparklines use the history arrays Strata actually returns; RAM falls back to a usage bar when no history is available.
-- Combined NVMe and PCIe bandwidth rates, prompt-read progress/ETA, and coloured server state.
+- Combined NVMe and PCIe bandwidth rates, current prompt tok/s with ETA, and coloured server state.
 - A 2-second sidebar refresh with a short service cache.
 
 ## Setup

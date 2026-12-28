@@ -344,20 +344,11 @@ const buildOnlineRows = (m) => {
         : undefined,
   });
 
-  // Prompt read speed: the row text keeps exact progress/ETA, while the
-  // sparkline uses Strata's own prefill-tokens/s history. The latest raw
-  // sample controls the tok/s text; a latest zero shows —, not an older rate.
-  const rawPrefillSeries = Array.isArray(history.prefill_tok_s_mean)
-    ? history.prefill_tok_s_mean
-    : [];
+  // Prompt read speed: show Strata's current prefill rate as text, with the
+  // compact ETA beside it while exact progress is available. The sparkline
+  // still uses only Strata's own history.
   const prefillChart = sparkline(history.prefill_tok_s_mean, 'count', 'accent');
-  const hasRawPrefillHistory = rawPrefillSeries.length > 0;
-  const latestPrefill = hasRawPrefillHistory
-    ? num(rawPrefillSeries[rawPrefillSeries.length - 1])
-    : null;
-  const prefillNow = hasRawPrefillHistory
-    ? latestPrefill !== null && latestPrefill > 0 ? latestPrefill : null
-    : num(live.prefill_tok_s_mean);
+  const prefillNow = num(live.prefill_tok_s_mean);
   const promptTotal = num(live.prompt_total);
   const promptRead = num(live.prompt_read);
   const promptPct = promptTotal !== null && promptRead !== null
@@ -375,11 +366,9 @@ const buildOnlineRows = (m) => {
     ? etaLabel(promptLeft, live.prefill_tok_s_mean, true)
     : null;
   const etaSuffix = promptEta ? ` · ${promptEta}` : '';
-  const progressValue = hasPromptProgress
-    ? `${promptPct}%${promptEtaShort ? ` · ${promptEtaShort}` : ' read'}`
-    : prefillNow !== null && prefillNow > 0
-      ? `${Math.round(prefillNow)} tok/s`
-      : '—';
+  const progressValue = prefillNow !== null && prefillNow > 0
+    ? `${Math.round(prefillNow)} tok/s${hasPromptProgress && promptEtaShort ? ` · ${promptEtaShort}` : ''}`
+    : '—';
   rows.push({
     kind: 'line',
     id: 'prefill',
@@ -525,11 +514,9 @@ const buildTelemetryRows = (t) => {
   const promptEta = promptPct !== null ? etaLabel(promptLeft, prefillTok) : null;
   const promptEtaShort = promptPct !== null ? etaLabel(promptLeft, prefillTok, true) : null;
   const etaSuffix = promptEta ? ` · ${promptEta}` : '';
-  const progressValue = promptPct !== null
-    ? `${promptPct}%${isEstimate ? ' est' : ''}${promptEtaShort ? ` · ${promptEtaShort}` : ''}`
-    : prefillTok !== null && prefillTok > 0
-      ? `${Math.round(prefillTok)} tok/s`
-      : '—';
+  const progressValue = prefillTok !== null && prefillTok > 0
+    ? `${Math.round(prefillTok)} tok/s${promptPct !== null && promptEtaShort ? ` · ${promptEtaShort}` : ''}`
+    : '—';
   const telemetryPrefillChart = sparkline(t.history?.prefill_tok_s_mean, 'count', 'accent');
   rows.push({
     kind: 'line',
