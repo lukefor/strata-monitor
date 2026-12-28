@@ -1,0 +1,45 @@
+{
+  "name": "strata-monitor",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Live Strata server stats in the OpenChamber Work Status sidebar section.",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": { "openchamber": ">=2.12.0" },
+    "id": "strata-monitor",
+    "name": "Strata Monitor",
+    "icon": "assets/strata.svg",
+    "contributes": {
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host"
+      },
+      "statusSection": {
+        "source": { "path": "/status", "interval": 2000 },
+        "title": "Strata"
+      },
+      "settings": [
+        {
+          "title": "Strata server",
+          "fields": [
+            {
+              "id": "server-url",
+              "type": "text",
+              "label": "Server URL",
+              "default": "http://dark.lan:8080",
+              "description": "Base URL of your Strata server, such as http://dark.lan:8080."
+            },
+            {
+              "id": "api-key",
+              "type": "text",
+              "label": "API key",
+              "secret": true,
+              "description": "Optional. The API key of your Strata server. Leave empty when the Server URL points at a proxy that adds the key itself, such as a read-only Strata telemetry key in nginx."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
