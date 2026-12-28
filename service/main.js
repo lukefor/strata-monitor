@@ -291,6 +291,28 @@ const pushRamRow = (rows, used, total, history = {}) => {
   });
 };
 
+const pushCpuRow = (rows, usage, history = {}) => {
+  const cpu = num(usage);
+  const cpuTone = cpu !== null && cpu >= 95 ? 'warning' : undefined;
+  const cpuChart = sparkline(history.cpu, 'percent', cpuTone);
+  // Telemetry has no CPU field or history; omit the row when there is nothing
+  // honest to show rather than inventing a current value.
+  if (cpu === null && !cpuChart) return;
+  rows.push({
+    kind: 'line',
+    id: 'cpu',
+    label: 'CPU',
+    value: cpu !== null ? `${Math.round(cpu)} %` : '—',
+    dot: cpuTone,
+    content:
+      cpuChart ??
+      (cpu !== null
+        ? { kind: 'bar', value: Math.round(Math.max(0, Math.min(100, cpu))), tone: cpuTone }
+        : undefined),
+    tooltip: cpuChart ? 'Sparkline: CPU utilisation history (%).' : undefined,
+  });
+};
+
 const buildOnlineRows = (m) => {
   const rows = [];
   const engine = m.engine || {};
@@ -404,6 +426,8 @@ const buildOnlineRows = (m) => {
   }, history);
 
   pushRamRow(rows, hardware.ram_used, hardware.ram_total, history);
+
+  pushCpuRow(rows, hardware.cpu, history);
 
   // Work in flight. Keep this row at the bottom of the sidebar.
   const queued = num(live.queued) ?? 0;
@@ -552,6 +576,8 @@ const buildTelemetryRows = (t) => {
   }, t.history || {});
 
   pushRamRow(rows, ram.used, ram.total, t.history || {});
+
+  pushCpuRow(rows, t.cpu, t.history || {});
 
   if (devices.length > 1) {
     rows.push({
